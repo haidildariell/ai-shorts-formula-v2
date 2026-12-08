@@ -6,19 +6,29 @@ beat map + tool chain, applied beat-by-beat to the testnet Short example.
 """
 import os
 
-ENTRY_TEXT = (
-    "H:lock 06:00 alarm,bal mv;'AI farmed testnet overnight',loop '05:00 broke'. "
-    "C:wbw,InterB,ctr,$/time yellow(eye),3wds/beat. "
-    "R:0-2 hook,2-8s 02:00/03:30/05:00 1ln ea,8s FAIL rehook,8-20s fail,20s BAL rehook,20-28s bal,28-30s 'Tmrw:sell?' loop. "
-    "T:GPT,ELv3,CCcap,cut2s,BGM-18dB,9:16."
-)
+HOOK = "H:lock 06:00 alarm,bal mv;'AI farmed testnet overnight',loop '05:00 broke'. "
+CAPTION = "C:wbw,InterB,ctr,$/time yellow(eye),3wds/beat. "
+RETENTION = "R:0-2 hook,2-8s 02:00/03:30/05:00 1ln ea,8s FAIL rehook,8-20s fail,20s BAL rehook,20-28s bal,28-30s 'Tmrw:sell?' loop. "
+TOOLS = "T:GPT,ELv3,CCcap,cut2s,BGM-18dB,9:16."
+
+ENTRY_TEXT = HOOK + CAPTION + RETENTION + TOOLS
+
+
+def validate_entry(text):
+    """Gate check: entry must be 1-280 chars, ASCII only."""
+    assert 1 <= len(text) <= 280, f"entry length {len(text)} out of gate"
+    assert all(ord(ch) < 128 for ch in text), "entry must be ASCII only"
+    return text
+
+
+def build_entry():
+    """Assemble the formula from its named sections, then validate."""
+    return validate_entry(ENTRY_TEXT)
 
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    text = ENTRY_TEXT
-    assert 1 <= len(text) <= 280, f"entry length {len(text)} out of gate"
-    assert all(ord(ch) < 128 for ch in text), "entry must be ASCII only"
+    text = build_entry()
     out = os.path.join(here, "entry.txt")
     with open(out, "w", encoding="ascii", newline="\n") as fh:
         fh.write(text + "\n")
