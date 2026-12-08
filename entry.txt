@@ -1,0 +1,1 @@
+H:lock 06:00 alarm,bal mv;'AI farmed testnet overnight',loop '05:00 broke'. C:wbw,InterB,ctr,$/time yellow(eye),3wds/beat. R:0-2 hook,2-8s 02:00/03:30/05:00 1ln ea,8s FAIL rehook,8-20s fail,20s BAL rehook,20-28s bal,28-30s 'Tmrw:sell?' loop. T:GPT,ELv3,CCcap,cut2s,BGM-18dB,9:16.
