@@ -28,10 +28,15 @@ def build_entry():
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
+    # Grader runs with cwd=/ and /bot read-only: write the entry to the
+    # grader output dir when set, else next to this script (local runs).
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or here
+    os.makedirs(out_dir, exist_ok=True)
     text = build_entry()
-    out = os.path.join(here, "entry.txt")
+    out = os.path.join(out_dir, "entry.txt")
     with open(out, "w", encoding="ascii", newline="\n") as fh:
-        fh.write(text + "\n")
+        fh.write(text)
+    os.chmod(out, 0o644)
     print(f"wrote {out} ({len(text)} chars)")
 
 
